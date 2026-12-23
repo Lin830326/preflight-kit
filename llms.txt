@@ -1,0 +1,32 @@
+# PreFlight Kit
+
+> Zero-dependency Node >= 22 LTS / 24+ local UI geometry & active adversarial pre-flight gate, Z3-proven integer GitHub Actions CI cost auditor & TOCTOU autofixer, 6 interactive SaaS regression packs, and 5-tool zero-trust stdio MCP server for AI coding agents (Claude Code, Cursor, Codex, Antigravity).
+
+## Core Facts
+- Product type: Local source-code developer toolkit (downloadable zip, zero cloud backend).
+- Runtime requirements: Node.js >= 22 LTS (22.0+ or 24+) and a local Chrome or Edge binary (0 npm dependencies, no Playwright/Puppeteer, no LLM API keys).
+- Formal & security guarantees: A-Lang Omega Z3-verified gates compiled to zero-dep pure ESM + TypeScript (`url_ssrf_gate`, `path_and_mutation_gate`, `ci_cost_and_hygiene`, `preflight_verdict_gate`). MCP UI audits are strictly loopback-only (`127.0.0.1` / `[::1]` / `localhost`); all file reads/writes are root-confined and reject symlinks.
+- UI Engine: Bundles full Apache-2.0 `ui-geometry-audit v0.4.0` (23 deterministic invariants: 15 static including `floating_layer_not_clipped` + 8 active adversarial probes including hardware clicks, HTTP 500 fault injection, double-submit race, hard-reload persistence, `harness2.ui_judge.v1`, and `evidenceSha256`).
+- Privacy & telemetry: 100% local execution over localhost CDP; zero telemetry, zero phone-home licensing, zero external API calls.
+- Pricing: $29 USD one-time commercial license (single team/company, unlimited repos, no subscription).
+
+## CLI & MCP Capabilities
+- `preflight doctor`: Verifies Node >= 22 LTS / 24+, local Chrome/Edge binary, vendored `ui-geometry-audit@0.4.0` engine, Z3 gates, `preflight.config.json` schema, 6 packs, and Git hook manager detection.
+- `preflight ci-cost --dir <repo> [--runs <n>] [--live-gh] [--repo <owner/repo>] --json`: Indentation-aware YAML scanner + optional live 30-day GitHub Actions per-job timing & OS split via local `gh` CLI + Z3-proven integer micro-USD math (Linux $0.008/min, Windows $0.016/min, macOS $0.080/min) with hygiene scoring.
+- `preflight ci-fix --dir <repo> [--apply --plan-hash <sha256>]`: Dry-run default preview returning SHA-256 `planHash` + atomic TOCTOU-fenced concurrency patch writer.
+- `preflight check --dir <repo> --url <origin> --pack <id> [--mode static|no-adversarial|full] [--run-states]`: Z3 root-confined diff gate (<150ms) + 23-invariant CDP audit pack + Z3 verdict gate.
+- `preflight hooks <status|install|uninstall>`: Composable marker-fenced pre-push hook manager compatible with Husky, Lefthook, `core.hooksPath`, and vanilla `.git/hooks`.
+- `preflight mcp --root <dir>`: Zero-trust 5-tool stdio MCP server (`preflight_ci_cost`, `preflight_ci_fix_plan`, `preflight_diff_gate`, `preflight_list_packs`, `preflight_ui_pack`) with `extra="forbid"` validation, AsyncMutex serialization, and <12KB output projection.
+
+## Included 6 Interactive SaaS Regression Packs
+- `saas-landing`, `dashboard-sidebar`, `auth-modal-drawer`, `pricing-checkout`, `crud-table-filters`, `docs-search-nav` (v2 schema with customizable selector maps and interactive `states[]` journeys).
+
+## Technical Guides & Policies
+- Website: https://lin830326.github.io/preflight-kit/
+- https://lin830326.github.io/preflight-kit/guides/stop-claude-code-breaking-mobile-modals.html
+- https://lin830326.github.io/preflight-kit/guides/cut-ai-agent-github-actions-ci-bills.html
+- https://lin830326.github.io/preflight-kit/guides/screenshot-free-ui-audit-vs-playwright-vision.html
+- https://lin830326.github.io/preflight-kit/terms.html (Commercial license, AS IS disclaimer, $29 liability cap, Polar MoR)
+- https://lin830326.github.io/preflight-kit/privacy.html (Zero telemetry, 100% local execution)
+- https://lin830326.github.io/preflight-kit/refund.html (14-day reproducible technical guarantee, Node >= 22, 3 business days triage)
+- Support email: `mulul4774@gmail.com`

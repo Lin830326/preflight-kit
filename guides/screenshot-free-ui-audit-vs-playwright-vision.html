@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot-Free CDP Audits vs. Vision Loops — PreFlight Kit Guide</title>
+  <meta name="description" content="Direct engineering comparison between zero-dependency Chrome CDP DOM geometry checks and multimodal screenshot retry loops for AI coding agents.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+        <span>PreFlight Kit</span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-compact" href="../index.html#pricing">Get Pro Kit — $29</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <div class="breadcrumb"><a href="../index.html">PreFlight Kit</a> / Guides / CDP vs Vision</div>
+    <h1>Screenshot-free CDP audits vs. Playwright and VLM vision loops</h1>
+    <p>
+      Many developers wire up full Playwright browsers plus multimodal screenshot inspection to check whether an AI coding agent broke their frontend. That catches obvious visual collapses, but costs extra tokens, adds heavy browser binary downloads, and turns deterministic layout checks into probabilistic guesses.
+    </p>
+
+    <div class="table-wrap" style="margin: 20px 0 24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>VLM Screenshot Loop</th>
+            <th>PreFlight Kit (Raw CDP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dependencies</td>
+            <td>Playwright / Puppeteer + bundled Chromium</td>
+            <td>0 npm dependencies (Node &gt;= 22 LTS + local Chrome/Edge)</td>
+          </tr>
+          <tr>
+            <td>Vision token cost</td>
+            <td>High (images re-sent on every fix turn)</td>
+            <td>0 vision tokens (compact JSON diagnostics)</td>
+          </tr>
+          <tr>
+            <td>Overflow &amp; clipping precision</td>
+            <td>Probabilistic visual estimate</td>
+            <td>Exact pixel DOM rect &amp; ancestor overflow math</td>
+          </tr>
+          <tr>
+            <td>Output for coding agent</td>
+            <td>Prose guess ("looks slightly cut off")</td>
+            <td>Exact selector, rule name, and CSS fixHint</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Use both where each wins</h2>
+    <p>
+      Use deterministic CDP geometry packs on every commit to enforce hard invariants (zero overflow, zero occlusion, zero console errors, zero clipped menus), and save human or visual review for subjective brand aesthetics.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html">Back to PreFlight Kit</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+  </footer>
+</body>
+</html>

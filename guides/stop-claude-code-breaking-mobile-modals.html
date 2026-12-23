@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop Claude Code from Breaking Mobile Modals — PreFlight Kit Guide</title>
+  <meta name="description" content="How to catch clipped dropdowns, off-screen mobile modals, and 390px horizontal overflow locally over Chrome CDP without burning vision tokens.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+        <span>PreFlight Kit</span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-compact" href="../index.html#pricing">Get Pro Kit — $29</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <div class="breadcrumb"><a href="../index.html">PreFlight Kit</a> / Guides / Mobile Modals</div>
+    <h1>Stop Claude Code from breaking mobile modals and clipped dropdowns</h1>
+    <p>
+      AI coding agents routinely edit a React, Next.js, or Tailwind component, confirm the build compiles, and tell you the UI is fixed—while a filter menu is sliced in half by a parent container's <code>overflow: hidden</code> or a modal pushes its submit button past the 390px mobile viewport edge.
+    </p>
+
+    <h2>Why screenshots miss geometry bugs</h2>
+    <p>
+      Passing full-page screenshots back into a multimodal model is slow, burns thousands of vision tokens per retry, and frequently overlooks a 12px horizontal scrollbar or a transparent sticky header blocking clicks on a button underneath.
+    </p>
+
+    <h2>What deterministic CDP geometry checks measure instead</h2>
+    <ul>
+      <li><strong>Viewport overflow:</strong> compares <code>document.documentElement.scrollWidth</code> against <code>window.innerWidth</code> at both 1280x800 and 390x844, naming the exact first overflowing DOM node.</li>
+      <li><strong>Ancestor clipping:</strong> walks parent elements of every visible <code>[role="menu"]</code>, <code>[role="dialog"]</code>, and <code>dialog[open]</code> node to verify no <code>overflow: hidden</code> or <code>clip</code> box truncates its bounding rect.</li>
+      <li><strong>Hit-test occlusion:</strong> runs <code>document.elementFromPoint(cx, cy)</code> on visible buttons and links to catch invisible overlays blocking real clicks.</li>
+    </ul>
+
+    <h2>One-command local check before pushing</h2>
+    <pre class="code-box">node ./bin/preflight.mjs check \
+  --dir . \
+  --url http://127.0.0.1:3000 \
+  --pack auth-modal-drawer \
+  --json</pre>
+    <p style="margin-top:16px;">
+      Each failing invariant returns a direct CSS <code>fixHint</code> (such as adding <code>max-width: calc(100vw - 32px)</code> or moving a popover out of an <code>overflow: hidden</code> card) so Claude Code or Cursor fixes the root cause in one turn.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html">Back to PreFlight Kit</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+  </footer>
+</body>
+</html>

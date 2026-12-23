@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut AI-Agent GitHub Actions CI Bills Locally — PreFlight Kit Guide</title>
+  <meta name="description" content="Audit .github/workflows/*.yml, catch broken pushes before CI runs, and fix stacked AI-agent workflow waste without moving off GitHub Actions.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+        <span>PreFlight Kit</span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-compact" href="../index.html#pricing">Get Pro Kit — $29</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <div class="breadcrumb"><a href="../index.html">PreFlight Kit</a> / Guides / GitHub Actions CI Cost</div>
+    <h1>Cut AI-agent GitHub Actions CI bills before pushing</h1>
+    <p>
+      Teams running multiple coding agents often jump from 30 PRs a month to several hundred commits a week. On private repositories, GitHub Actions free-tier minutes disappear quickly—especially when Windows (2x) or macOS (10x) runners execute on every intermediate push.
+    </p>
+
+    <h2>Four workflow leaks that multiply AI-agent CI spend</h2>
+    <ul>
+      <li><strong>No concurrency cancellation:</strong> Rapid follow-up commits from an agent queue parallel builds of stale commits instead of canceling superseded runs.</li>
+      <li><strong>No <code>paths-ignore</code> on docs:</strong> Updating <code>README.md</code> or prompt docs triggers full install, build, and E2E browser jobs.</li>
+      <li><strong>Missing package caches:</strong> Re-downloading dependencies on every run adds 1 to 3 billable minutes per job.</li>
+      <li><strong>Syntax and secret mistakes caught only in cloud CI:</strong> Paying cloud runners to tell you a JSON file has a trailing comma or a mobile layout failed.</li>
+    </ul>
+
+    <h2>Audit your repo workflows in one command</h2>
+    <pre class="code-box">node ./bin/preflight.mjs ci-cost --dir /path/to/your-repo --runs 500</pre>
+    <p style="margin-top:16px;">
+      PreFlight Kit parses every file under <code>.github/workflows/</code>, calculates gross and billable runner minutes against official Linux ($0.008/min), Windows ($0.016/min), and macOS ($0.080/min) rates, and prints the exact YAML blocks to add.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html">Back to PreFlight Kit</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-22T19:27:29.130Z",
+  "browser": "chrome.exe",
+  "viewport": "390x844 mobile (2x Retina PNG)",
+  "broken": {
+    "elapsedMs": 1951,
+    "ok": false,
+    "engine": "ui-geometry-audit@0.4.0",
+    "schema": "harness2.ui_judge.v1",
+    "browser": "chrome.exe",
+    "pack": null,
+    "mode": "static",
+    "statesExecuted": false,
+    "origin": "http://127.0.0.1:59386",
+    "verdict": "FAIL",
+    "score": 0.4,
+    "visionTokensUsed": 0,
+    "evidenceSha256": "6b85b58153772a67c63a745ea70291db5bfd30955cba423569bbe18708dc95ab",
+    "totalFailures": 3,
+    "truncatedFailures": 0,
+    "failures": [
+      {
+        "rule": "floating_layer_not_clipped",
+        "severity": "error",
+        "route": "/demo-broken",
+        "viewport": "",
+        "detail": "Floating layer <div.filter-menu> \"Filter options\" is clipped by ancestor <section.toolbar-card> (bottom=113px)",
+        "fixHint": "Remove overflow: hidden/hidden from <section.toolbar-card> or render <div.filter-menu> in a top-level portal / Popover API layer."
+      },
+      {
+        "rule": "no_horizontal_overflow",
+        "severity": "error",
+        "route": "/demo-broken",
+        "viewport": "",
+        "detail": "documentElement.scrollWidth=461 > viewport=390",
+        "fixHint": "Widest overflowing element is <header.topbar> (right=461px > viewport 390px); add max-width: 100%, min-width: 0, or overflow-x: auto."
+      },
+      {
+        "rule": "floating_layer_not_clipped",
+        "severity": "error",
+        "route": "/demo-broken",
+        "viewport": "",
+        "detail": "Floating layer <div.filter-menu> \"Filter options\" is clipped by ancestor <section.toolbar-card> (bottom=113px)",
+        "fixHint": "Remove overflow: hidden/hidden from <section.toolbar-card> or render <div.filter-menu> in a top-level portal / Popover API layer."
+      }
+    ]
+  },
+  "fixed": {
+    "elapsedMs": 1843,
+    "ok": true,
+    "engine": "ui-geometry-audit@0.4.0",
+    "schema": "harness2.ui_judge.v1",
+    "browser": "chrome.exe",
+    "pack": null,
+    "mode": "static",
+    "statesExecuted": false,
+    "origin": "http://127.0.0.1:59386",
+    "verdict": "PASS",
+    "score": 1,
+    "visionTokensUsed": 0,
+    "evidenceSha256": "6727836b5e2e831e5c318b609abc5e83ecc9c1614c675dc7aacbfe0dca9fab54",
+    "totalFailures": 0,
+    "truncatedFailures": 0,
+    "failures": []
+  }
+}
